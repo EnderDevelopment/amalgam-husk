@@ -1,0 +1,238 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "enderdev:amalgam_husk",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "family": ["monster", "undead", "boss", "husk"],
+      "spawn_category": "monster"
+    },
+    "component_groups": {
+      "enderdev:calm": {
+        "minecraft:behavior.melee_box_attack": {
+          "priority": 2,
+          "attack_types": "player",
+          "attack_damage": 12,
+          "speed_multiplier": 1.0,
+          "cooldown_time": 1.5,
+          "x_max_rotation": 90
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": { "test": "is_family", "subject": "other", "value": "player" },
+              "max_dist": 40
+            }
+          ]
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "lightning",
+              "deals_damage": "no"
+            },
+            {
+              "on_damage": {
+                "filters": {
+                  "all_of": [
+                    { "test": "has_damage", "value": "fatal" },
+                    { "test": "is_family", "subject": "other", "value": "undead" }
+                  ]
+                },
+                "event": "enderdev:feed"
+              },
+              "deals_damage": "no"
+            },
+            {
+              "on_damage": {
+                "filters": {
+                  "all_of": [
+                    { "test": "has_damage", "value": "fatal" },
+                    { "none_of": [{ "test": "is_family", "subject": "other", "value": "undead" }] }
+                  ]
+                },
+                "event": "enderdev:die"
+              },
+              "deals_damage": "yes"
+            }
+          ]
+        }
+      },
+      "enderdev:enraged": {
+        "minecraft:behavior.melee_box_attack": {
+          "priority": 2,
+          "attack_types": "player",
+          "attack_damage": 20,
+          "speed_multiplier": 1.35,
+          "cooldown_time": 0.75,
+          "x_max_rotation": 90
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "within_radius": 64,
+          "entity_types": [
+            {
+              "filters": { "test": "is_family", "subject": "other", "value": "player" },
+              "max_dist": 64
+            }
+          ]
+        },
+        "minecraft:attack": { "damage": 20 },
+        "minecraft:behavior.stomp_attack": {
+          "priority": 3,
+          "attack_types": "player",
+          "attack_damage": 15
+        },
+        "minecraft:movement.basic": {}
+      },
+      "enderdev:boss_drops": {
+        "minecraft:loot": { "table": "loot_tables/entities/amalgam_husk.json" }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["monster", "undead", "boss", "husk"]
+      },
+      "minecraft:health": {
+        "value": 300,
+        "max": 300
+      },
+      "minecraft:movement": {
+        "value": 0.28
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true,
+        "can_walk": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:attack": { "damage": 12 },
+      "minecraft:knockback_resistance": {
+        "value": 0.95
+      },
+      "minecraft:collision_box": {
+        "width": 2.6,
+        "height": 4.2
+      },
+      "minecraft:scale": {
+        "value": 2.6
+      },
+      "minecraft:burns_in_daylight": false,
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:boss": {
+        "should_darken_sky": false,
+        "hud_range": 55
+      },
+      "minecraft:experience_reward": { "on_death": 100 },
+      "minecraft:loot": { "table": "loot_tables/entities/amalgam_husk.json" },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "lightning",
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  { "test": "has_component", "value": "minecraft:health" },
+                  { "test": "is_family", "subject": "self", "operator": "not", "value": "enraged" },
+                  { "test": "is_variant", "subject": "self", "value": 0 }
+                ]
+              },
+              "event": "enderdev:check_enrage"
+            },
+            "deals_damage": "yes"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  { "test": "has_damage", "value": "fatal" },
+                  { "test": "is_family", "subject": "other", "value": "undead" }
+                ]
+              },
+              "event": "enderdev:feed"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  { "test": "has_damage", "value": "fatal" },
+                  { "none_of": [{ "test": "is_family", "subject": "other", "value": "undead" }] }
+                ]
+              },
+              "event": "enderdev:die"
+            },
+            "deals_damage": "yes"
+          }
+        ]
+      },
+      "minecraft:variant": { "value": 0 },
+      "minecraft:despawn": {
+        "despawn_from_distance": false
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 0.8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 7,
+        "look_distance": 12
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.12
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": { "test": "in_lava", "subject": "self", "value": true },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["enderdev:calm"] }
+      },
+      "enderdev:feed": {
+        "remove": { "component_groups": ["enderdev:calm"] },
+        "add": { "component_groups": ["enderdev:calm"] }
+      },
+      "enderdev:check_enrage": {},
+      "enderdev:enrage": {
+        "set_variant": { "value": 1 },
+        "remove": { "component_groups": ["enderdev:calm"] },
+        "add": {
+          "component_groups": ["enderdev:enraged", "enderdev:boss_drops"]
+        }
+      },
+      "enderdev:die": {
+        "add": { "component_groups": ["enderdev:boss_drops"] }
+      }
+    }
+  }
+}
